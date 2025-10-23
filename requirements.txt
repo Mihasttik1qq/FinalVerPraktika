@@ -9,3 +9,6 @@ werkzeug
 pydantic
 python-dotenv
 uvicorn[standard]
+reportlab
+docx
+openpyxl
