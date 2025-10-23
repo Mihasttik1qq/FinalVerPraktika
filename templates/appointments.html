@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>📅 Записи</h2>
+
+<div class="page-actions">
+    <a href="/appointments/create" class="btn-add">➕ Добавить запись</a>
+</div>
+
+<div class="cards-grid">
+    {% for ap in appointments %}
+    <div class="card">
+        <div class="card-header">
+            <strong>{{ ap.patient.full_name }}</strong>
+            <span class="badge green">{{ ap.status }}</span>
+        </div>
+        <p><i class="fa-solid fa-user-doctor"></i> Врач: {{ ap.doctor.full_name }}</p>
+        <p><i class="fa-solid fa-calendar"></i> {{ ap.date.strftime("%d.%m.%Y %H:%M") }}</p>
+        <div class="card-actions">
+            <a href="/appointments/edit/{{ ap.id }}" class="btn btn-edit"><i class="fa fa-pen"></i> Изменить</a>
+            <a href="/appointments/delete/{{ ap.id }}" class="btn btn-delete"><i class="fa fa-trash"></i> Отменить</a>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}
